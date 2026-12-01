@@ -35,14 +35,14 @@
       "sha256": "0547df006989e1f045dd49b9732de75666b124616f1ce3e336e5a937ae095be8"
     },
     {
-      "file": "https://github.com/eurobuddha/atomix-mds/releases/download/v0.1.82/AtomiX_0.1.82.mds.zip",
+      "file": "https://github.com/eurobuddha/atomix-mds/releases/download/v0.1.88/AtomiX_0.1.88.mds.zip",
       "icon": "https://eurobuddha.com/panda_dapps/atomix.png",
       "name": "AtomiX",
-      "description": "v0.1.82: $5 minimum to make a market and $1 minimum swap; makers that stop re-publishing leave the book; a sell is not started unless the wallet can send it now; a refused lock closes at once as never locked; sweep parts are independent, best price first, sell parts locking in parallel; a wallet mismatch is a banner that leaves Wallet and Refund usable. v0.1.74: a swap is no longer started when it cannot finish. Before a swap starts AtomiX checks the Ethereum wallet for the gas it needs, and a buyer with no MINIMA (needed to tell the maker about the swap) is sent a little by the Minima faucet automatically, before anything is locked. A refused buy says why. v0.1.57: AtomiX never halts trading on an incomplete key list (two complete reads needed; the halt names the full key and addresses), and a live manual market no longer shows \"Offline · market withdrawn\". v0.1.55: every new lock names the receiver's address at port 253, so the receiver's node sees the lock and its claim or refund. v0.1.54 SECURITY: HTLC v1.3 for USDT-paid swaps (32-byte hex secrets only), lock state read exactly as the contract reads it. v0.1.42: a swap whose own Ethereum lock never landed (reverted or dropped) is cleared an hour after its timelock, once two independent endpoints agree, instead of showing as in flight forever. v0.1.41: a claim or refund pays you a plain wallet coin, so received MxUSD can fund a pool straight away. v0.1.40: security hardening. Trustless cross-chain atomic swaps: MINIMA or MxUSD with Ethereum ERC20 USDT. Live order book, market-making, best-price sweeps, OTC deals and an ETH wallet. 0.1.39 ends silent declines: a maker whose MxUSD had split into too many coins refused every buy without saying so, while the taker waited two hours for the refund. Makers now keep their own coins tradeable (merge above 30 coins, 120 for MINIMA; split a single coin into 10; only on a settled wallet), record every buy they do not lock and send the reason, sealed, to the taker. Each swap card shows the maker's notice, the respond-by time, when the refund opens (automatic), the full refund transaction and a Refund now button. Mirrors AtomiX Android 0.1.84 and minimaCore Desktop 0.18.25.",
-      "version": "0.1.82",
+      "description": "v0.1.88: a swap is answered even when the maker has just re-priced (a lock on the order replaced a moment ago is honoured for about 12 blocks, where it used to be ignored and refunded two hours later); prices are published as clean decimals; a sell the maker did not answer says so with its refund time instead of showing as locked; a market you withdraw stays withdrawn; the maker never pays its side twice on a retry. Trustless cross-chain atomic swaps between Minima (MINIMA / MxUSD) and Ethereum ERC20 USDT. Needs WRITE permission. EXPERIMENTAL; test small.",
+      "version": "0.1.88",
       "category": "Finance",
       "repo": "https://github.com/eurobuddha/atomix-mds",
-      "sha256": "760549edb1172720ee861bdfe244d68f9793b1a0d2e1333fbacbe2e9f6fb1299"
+      "sha256": "ff8e2cb3a6d4d2a9123fd1cc576e2a6b2910bfdf1d7f7c7fc4dd83f3d99fd9fc"
     },
     {
       "file": "https://github.com/eurobuddha/pandapools-mds/releases/download/v0.6.55/PandaPools_0.6.55.mds.zip",
