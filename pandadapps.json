@@ -346,6 +346,16 @@
       "category": "Security",
       "repo": "https://github.com/eurobuddha/sweep",
       "sha256": "1fc1611b88a9b5c375d7696e46ccd706bfc76903b07bf09a41b0ce54daf52481"
+    },
+    {
+      "file": "https://github.com/eurobuddha/minima-core-android-mail/releases/download/minidapp-v2.6.27/minimamail-2.6.27.mds.zip",
+      "icon": "https://raw.githubusercontent.com/eurobuddha/minima-core-android-mail/minidapp/icon.svg",
+      "name": "Minima Mail",
+      "description": "v2.6.27: encrypted on-chain mail with the same identity and six-word address as the Minima Mail phone app and the Pandamonium / minimaCore desktop apps; photos, contacts, backups and payments to correspondents; 0.000000001 MINIMA per message. Needs WRITE permission. EXPERIMENTAL: not yet run on a live node, so try payments with small amounts first, and do not check a payment off while the node is unresponsive.",
+      "version": "2.6.27",
+      "category": "Social",
+      "repo": "https://github.com/eurobuddha/minima-core-android-mail/tree/minidapp",
+      "sha256": "f58d4d034650dd00b3ec8e3e8e7e1bab6108ba6de0efe0177301e8ae92968232"
     }
   ]
 }
