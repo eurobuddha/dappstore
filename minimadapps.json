@@ -681,19 +681,19 @@
       "sha256": "aa56bdfe0afb43276f48520d302fd5547b5b6754ff09df6615181b8eb4e80652"
     },
     {
-      "file": "https://eurobuddha.com/panda_dapps/minima-skill-1.2.0.mds.zip",
+      "file": "https://eurobuddha.com/panda_dapps/minima-skill-1.3.0.mds.zip",
       "icon": "https://eurobuddha.com/panda_dapps/minima-skill.svg",
       "name": "Minima Skill",
-      "description": "v1.2.0 — the everything-Minima AI skill for Claude, ChatGPT, Cursor, Copilot and more: KISS VM contracts, MiniDapps/MDS, transactions & tokens, node ops, Maxima, keets (Hyperswarm transport), native Android, transaction-evidence & wallet engineering, diagnostics — with the hard lessons from a fleet of production apps. This MiniDapp is the install/info page with download links and instructions.",
-      "version": "1.2.0",
+      "description": "v1.3.0 — the everything-Minima AI skill for Claude, ChatGPT, Cursor, Copilot and more: KISS VM contracts, MiniDapps/MDS, transactions & tokens, node ops, Maxima, keets (Hyperswarm transport), native Android and desktop node embedding, cross-chain HTLC swaps and DEX engines, chain-split recovery, reconciliation, transaction evidence, diagnostics — with the hard lessons from a fleet of production apps. This MiniDapp is the install/info page with download links and instructions.",
+      "version": "1.3.0",
       "category": "Misc",
       "about": [
-        "Everything-Minima AI skill (SKILL.md + 16 references) for Claude Code, Claude.ai, ChatGPT, Cursor, VS Code and Copilot. This MiniDapp carries the download links and install instructions."
+        "Everything-Minima AI skill (SKILL.md + 18 references) for Claude Code, Claude.ai, ChatGPT, Cursor, VS Code and Copilot. This MiniDapp carries the download links and install instructions."
       ],
       "update": [
-        "v1.2.0 — hard-lessons edition: new transaction-evidence & wallet-engineering reference, key-family/WOTS lessons, Maxima wire facts, keets interop, node-ops and MDS hard lessons from a fleet of production apps."
+        "v1.3.0 — field-lessons edition: new cross-chain swaps/DEX and desktop node-embedding references, a chain-split runbook, keets/Maxima field lessons, reconciliation and payout evidence, and fund-critical corrections (keyuses ceiling wraps to leaf 0, backup restores ignore keyuses)."
       ],
-      "sha256": "01239f3a116e131c0c08a4e67774cb5acabb44a40d736bb6301358b8ebb34890"
+      "sha256": "1f319803e451de2092507deeea85f999380413dd333549b894058de2109baa9b"
     },
     {
       "file": "https://eurobuddha.com/panda_dapps/sweep-0.2.0.mds.zip",
