@@ -35,14 +35,14 @@
       "sha256": "0547df006989e1f045dd49b9732de75666b124616f1ce3e336e5a937ae095be8"
     },
     {
-      "file": "https://github.com/eurobuddha/atomix-mds/releases/download/v0.1.88/AtomiX_0.1.88.mds.zip",
+      "file": "https://github.com/eurobuddha/atomix-mds/releases/download/v0.1.98/AtomiX_0.1.98.mds.zip",
       "icon": "https://eurobuddha.com/panda_dapps/atomix.png",
       "name": "AtomiX",
-      "description": "v0.1.88: a swap is answered even when the maker has just re-priced (a lock on the order replaced a moment ago is honoured for about 12 blocks, where it used to be ignored and refunded two hours later); prices are published as clean decimals; a sell the maker did not answer says so with its refund time instead of showing as locked; a market you withdraw stays withdrawn; the maker never pays its side twice on a retry. Trustless cross-chain atomic swaps between Minima (MINIMA / MxUSD) and Ethereum ERC20 USDT. Needs WRITE permission. EXPERIMENTAL; test small.",
-      "version": "0.1.88",
+      "description": "v0.1.98: every sweep part is an independent swap, started at once, best price first; an Ethereum send whose fate is unknown keeps its original bytes and survives a restart; the ETH every open withdraw or refund needs is kept back; a withdraw or refund waiting behind an unknown send always speeds it up, or is refused loudly. v0.1.88: a swap is answered even when the maker has just re-priced (a lock on the order replaced a moment ago is honoured for about 12 blocks, where it used to be ignored and refunded two hours later); prices are published as clean decimals; a sell the maker did not answer says so with its refund time instead of showing as locked; a market you withdraw stays withdrawn; the maker never pays its side twice on a retry. Trustless cross-chain atomic swaps between Minima (MINIMA / MxUSD) and Ethereum ERC20 USDT. Needs WRITE permission. EXPERIMENTAL; test small.",
+      "version": "0.1.98",
       "category": "Finance",
       "repo": "https://github.com/eurobuddha/atomix-mds",
-      "sha256": "ff8e2cb3a6d4d2a9123fd1cc576e2a6b2910bfdf1d7f7c7fc4dd83f3d99fd9fc"
+      "sha256": "a69240a931bf9f7f34a06b22c0791d1142154b719ea21381be47498421433f6a"
     },
     {
       "file": "https://github.com/eurobuddha/pandapools-mds/releases/download/v0.6.58/PandaPools_0.6.58.mds.zip",
@@ -65,14 +65,14 @@
       "sha256": "d1e7a853338056571e9881288a34d30e91acf421e77173c0830b7247090430df"
     },
     {
-      "file": "https://github.com/eurobuddha/dexicon/releases/download/v0.0.88/Dexicon-0.0.88.mds.zip",
+      "file": "https://github.com/eurobuddha/dexicon/releases/download/v0.0.211/Dexicon-0.0.211.mds.zip",
       "icon": "https://raw.githubusercontent.com/eurobuddha/dexicon/master/favicon.png",
       "name": "Dexicon",
-      "description": "v0.0.88: the AtomiX doors never halt on an incomplete key list, and every new door lock names the receiver's address at port 253. v0.0.87 SECURITY: the 7 Nov 2026 review fixes, maker heartbeat (silent offers hidden), FAST sweep, faster makers first. v0.0.51: Auto-cross no longer freezes for good. Interrupted or refused crosses release themselves; a REVIEW button checks a stuck cross or PandaDEX trade on your node and lets you release it. A refused transaction no longer locks its coins. Auto-cross re-checks before every signature. v0.0.50: Auto-cross persists pending settlement across restart and checks maker enablement and live orders before posting. Adds durable input claims, preserves uncertain fills instead of clearing them on timeout, and labels unconfirmed activity as quoted amounts. Decentralised MINIMA/MxUSD exchange that supersedes PandaDEX. Your node is your account: signed orders travel over a fleet of Parlons relays and every trade settles on-chain from your own wallet, no custodian. One-click takes, a market-making ladder that can track MEXC, and AtomiX entry/exit for Ethereum USDT holders. Wide desktop layout: Ctrl/Cmd-click a second tab to open two pages side by side. Needs WRITE permission. EXPERIMENTAL and it moves real funds — test small.",
-      "version": "0.0.88",
+      "description": "v0.0.211: the AtomiX doors run AtomiX 0.1.98 (every part of a door take starts at once; ETH kept for open withdraws and refunds); order-book review fixes: one payment coin settles exactly one fill, and an owner-placed order closed by a phantom take is re-opened. v0.0.88: the AtomiX doors never halt on an incomplete key list, and every new door lock names the receiver's address at port 253. v0.0.87 SECURITY: the 7 Nov 2026 review fixes, maker heartbeat (silent offers hidden), FAST sweep, faster makers first. v0.0.51: Auto-cross no longer freezes for good. Interrupted or refused crosses release themselves; a REVIEW button checks a stuck cross or PandaDEX trade on your node and lets you release it. A refused transaction no longer locks its coins. Auto-cross re-checks before every signature. v0.0.50: Auto-cross persists pending settlement across restart and checks maker enablement and live orders before posting. Adds durable input claims, preserves uncertain fills instead of clearing them on timeout, and labels unconfirmed activity as quoted amounts. Decentralised MINIMA/MxUSD exchange that supersedes PandaDEX. Your node is your account: signed orders travel over a fleet of Parlons relays and every trade settles on-chain from your own wallet, no custodian. One-click takes, a market-making ladder that can track MEXC, and AtomiX entry/exit for Ethereum USDT holders. Wide desktop layout: Ctrl/Cmd-click a second tab to open two pages side by side. Needs WRITE permission. EXPERIMENTAL and it moves real funds — test small.",
+      "version": "0.0.211",
       "category": "Finance",
       "repo": "https://github.com/eurobuddha/dexicon",
-      "sha256": "6abd4565adc7c69ae0c881bed13b75a7549e35fa3c1b860d1929bbd089cf3180"
+      "sha256": "259b533130bd396b6e2a7ca877c913bc00b2403072d28883411a2aa865fd8b66"
     },
     {
       "file": "https://eurobuddha.com/panda_dapps/keyuses-0.1.52.mds.zip",
