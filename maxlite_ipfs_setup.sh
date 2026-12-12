@@ -75,7 +75,7 @@ as_ipfs ipfs config --json Swarm.ConnMgr.HighWater 50
 # wrote one — strip it, or the daemon crash-loops.
 as_ipfs ipfs config Provide.Strategy pinned
 as_ipfs ipfs config Provide.DHT.Interval 22h
-as_ipfs ipfs config Datastore.StorageMax 4GB
+as_ipfs ipfs config Datastore.StorageMax 6GB
 python3 - "$IPFS_HOME/config" <<'PY'
 import json, sys
 path = sys.argv[1]

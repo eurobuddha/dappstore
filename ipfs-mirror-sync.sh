@@ -17,16 +17,14 @@
 # each other in Peering.Peers, so kubo keeps the link up and reconnects on its own.
 set -euo pipefail
 
-CID_URL=https://eurobuddha.com/ipfs-cid.txt
-FALLBACK_URL=https://store.eurobuddha.com/ipfs-cid.txt   # sally mirrors the webroot
+CID_URL=https://eurobuddha.com/ipfs-cid-current.txt
+FALLBACK_URL=https://store.eurobuddha.com/ipfs-cid-current.txt   # sally mirrors the webroot
 IPFS_PATH=/var/lib/ipfs
 STATE=/var/lib/ipfs-mirror/current.cid
-# A FIRST sync pulls the whole ~1.1 GB snapshot off the Pi's residential UPLINK, measured at
-# ~250 KB/s — call it 70+ minutes. Later syncs move only changed blocks and finish in seconds, so
-# this ceiling exists solely to stop a dead peer wedging the timer forever. Blocks already fetched
-# survive a timeout (gc only runs after a SUCCESSFUL pin), so even a kill mid-transfer just means
-# the next tick resumes rather than starts over.
-FETCH_TIMEOUT=14400
+# Allow incremental peer transfer first. A stalled peer must leave enough time for the
+# publisher's HTTPS gateway to deliver the same current-only tree.
+PEER_TIMEOUT=120
+GATEWAY=https://ipfs.eurobuddha.com
 
 export IPFS_PATH
 as_ipfs(){ sudo -u ipfs env IPFS_PATH="$IPFS_PATH" "$@"; }
@@ -43,33 +41,98 @@ fetch_cid(){
 }
 
 CID=$(fetch_cid | tr -d '[:space:]')
-# Refuse anything that is not a CIDv1: an error page or a truncated read must never be pinned, and
-# must never cause the CID we already hold to be dropped.
-case "$CID" in
-    bafy*) ;;
-    *) log "WARN could not read a valid CID (got '${CID:0:40}') - keeping what we have"; exit 0 ;;
-esac
+if ! [[ "$CID" =~ ^bafy[a-z2-7]{55}$ ]]; then
+    log "WARN could not read the store snapshot CID"
+    exit 1
+fi
 
 HAVE=$(cat "$STATE" 2>/dev/null || echo none)
-if [ "$CID" = "$HAVE" ] && as_ipfs ipfs pin ls --type=recursive -q 2>/dev/null | grep -qx "$CID"; then
+if [ "$CID" = "$HAVE" ] && as_ipfs ipfs pin ls --type=recursive "$CID" >/dev/null 2>&1; then
     log "already pinned $CID"
     exit 0
 fi
 
 log "fetching $CID"
-# --progress=false keeps the journal quiet; the timeout stops a dead peer wedging the timer.
-if ! timeout "$FETCH_TIMEOUT" sudo -u ipfs env IPFS_PATH="$IPFS_PATH" \
-        ipfs pin add --recursive --progress=false "$CID"; then
-    log "WARN pin failed or timed out - will retry next tick (previous snapshot still pinned)"
-    exit 0
+if ! as_ipfs ipfs --timeout="${PEER_TIMEOUT}s" pin add --recursive --progress=false "$CID"; then
+    log "peer fetch timed out or failed; importing $CID from the store gateway"
+    as_ipfs python3 - "$GATEWAY" "$CID" <<'MIRROR_PY'
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import PurePosixPath
+from urllib.parse import urlsplit
+
+gateway, root = sys.argv[1:]
+catalog_url = "https://raw.githubusercontent.com/eurobuddha/minima-core-apks/main/apks.json"
+
+def ipfs(*args):
+    return subprocess.check_output(["ipfs", *args], text=True).strip()
+
+def present(cid):
+    return subprocess.run(["ipfs", "--offline", "dag", "stat", "--progress=false", cid],
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+def download(url, output):
+    subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
+                    "--connect-timeout", "20", "--max-time", "14400", url], stdout=output, check=True)
+    output.seek(0)
+
+def import_car(cid, block_only=False):
+    query = "?format=car&dag-scope=block" if block_only else "?format=car"
+    with tempfile.TemporaryFile() as archive:
+        download(gateway + "/ipfs/" + cid + query, archive)
+        subprocess.run(["ipfs", "dag", "import", "--pin-roots=false", "--silent"], stdin=archive, check=True)
+
+def directory(cid):
+    import_car(cid, block_only=True)
+    return {link["Name"]: link["Hash"]["/"] for link in json.loads(ipfs("--offline", "dag", "get", cid))["Links"]}
+
+def release_matches(url, expected):
+    try:
+        with tempfile.TemporaryFile() as binary:
+            download(url, binary)
+            actual = subprocess.check_output(["ipfs", "add", "--cid-version=1", "--pin=false", "-Q"],
+                                             stdin=binary, text=True).strip()
+            return actual == expected
+    except subprocess.CalledProcessError:
+        return False
+
+# The catalogue supplies download locations. Only a CID from the requested snapshot establishes identity.
+urls = {}
+try:
+    with tempfile.TemporaryFile() as catalog:
+        download(catalog_url, catalog)
+        for row in json.load(catalog)["apps"]:
+            url = row["file"]
+            if url.startswith(("https://github.com/eurobuddha/", "https://raw.githubusercontent.com/eurobuddha/")):
+                urls[PurePosixPath(urlsplit(url).path).name] = url
+except (subprocess.CalledProcessError, ValueError, KeyError):
+    pass
+
+top = directory(root)
+for name, cid in directory(top.pop("apks")).items():
+    if present(cid):
+        continue
+    if name in urls and release_matches(urls[name], cid):
+        print("verified", name, flush=True)
+    else:
+        import_car(cid)
+for name, cid in top.items():
+    if not present(cid):
+        import_car(cid)
+MIRROR_PY
+    as_ipfs ipfs --timeout="${PEER_TIMEOUT}s" pin add --recursive --progress=false "$CID"
 fi
-echo "$CID" > "$STATE"
+as_ipfs ipfs pin ls --type=recursive "$CID" >/dev/null
+echo "$CID" > "$STATE.tmp"
+mv "$STATE.tmp" "$STATE"
 log "pinned $CID"
 
-# Drop superseded snapshots, then reclaim. Only AFTER the new pin succeeded, so a failed fetch can
-# never leave this host holding nothing.
-as_ipfs ipfs pin ls --type=recursive -q 2>/dev/null | grep -v "^$CID$" | while read -r old; do
-    as_ipfs ipfs pin rm "$old" >/dev/null 2>&1 && log "unpinned superseded $old" || true
-done
-as_ipfs ipfs repo gc >/dev/null 2>&1 || true
+# Retire only the previous snapshot recorded by this job.
+if [[ "$HAVE" != "$CID" && "$HAVE" =~ ^bafy[a-z2-7]{55}$ ]] && \
+        as_ipfs ipfs pin ls --type=recursive "$HAVE" >/dev/null 2>&1; then
+    as_ipfs ipfs pin rm "$HAVE" >/dev/null
+fi
+as_ipfs ipfs repo gc >/dev/null
 log "done - this host now provides $CID"
