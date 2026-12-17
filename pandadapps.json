@@ -280,14 +280,14 @@
       "sha256": "38d7795227cf78efe3fe62cf3abbba1282f4b045380ea0f0ab3d1791bb336dd2"
     },
     {
-      "file": "https://eurobuddha.com/panda_dapps/futurecash-3.2.0.mds.zip",
+      "file": "https://eurobuddha.com/panda_dapps/futurecash-3.2.2.mds.zip",
       "icon": "https://eurobuddha.com/panda_dapps/futurecash.png",
       "name": "Future Cash",
-      "description": "Lock payments to the future — with WOTS key-reuse protection: audits your node's keys, safely collects matured stakes, and moves any at-risk (key-reused) ones to a safe wallet. 3.2.0 fixes the audit getting in your way: if the audit service can't be reached, collecting now carries on — your last good result is re-confirmed against your own node's key counters, offline — instead of stopping dead on a network error. It also asks for the audit far less often. New: your safe destination is itself checked against the known-reuse database when you set it and on every audit, so rescued money is never swept onto another exposed key. Includes the important 3.1.21 fix (earlier versions could collect other people's stakes — update if you are on 3.1.20 or older). Full guide: minidapps.minima.global/futurecash/guide.html",
-      "version": "3.2.0",
+      "description": "Lock payments to the future — with WOTS key-reuse protection: audits your node's keys, safely collects matured stakes, and moves any at-risk (key-reused) ones to a safe wallet. 3.2.2 SECURITY: any key re-use is now shown red — one re-use is enough to forge (a matured FutureCash stake was stolen one block after payout on 16 Dec 2026 from an address re-used once) — and you are told to move every other fund on that address to a brand-new seed; an address signed in 2 or more blocks is no longer green but orange 'not proven safe'; addresses are always shown in full. Includes the important 3.1.21 fix (earlier versions could collect other people's stakes — update if you are on 3.1.20 or older). Full guide: minidapps.minima.global/futurecash/guide.html",
+      "version": "3.2.2",
       "category": "Finance",
       "repo": "https://github.com/eurobuddha/futurecash-next",
-      "sha256": "6a7468e3a7bee0a51139423934c10be252663fac48e65e6032763db514caf914"
+      "sha256": "92d6b3bad20a990cdb7399b2b2668c62b3f30512a29559ab0b092882768b5978"
     },
     {
       "file": "https://eurobuddha.com/panda_dapps/futurecash-2.7.1.mds.zip",
